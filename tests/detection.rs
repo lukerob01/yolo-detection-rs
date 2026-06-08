@@ -27,10 +27,21 @@ fn detects_robot_in_test_image() {
             d.height,
         );
     }
-    assert!(!detections.is_empty(), "expected at least one detection in the test image");
+    assert!(
+        !detections.is_empty(),
+        "expected at least one detection in the test image"
+    );
     for d in detections.iter() {
-        assert!(KNOWN_CLASSES.contains(&d.class.as_str()), "unexpected class `{}`", d.class);
-        assert!((0.0..=1.0).contains(&d.confidence), "confidence out of range: {}", d.confidence);
+        assert!(
+            KNOWN_CLASSES.contains(&d.class.as_str()),
+            "unexpected class `{}`",
+            d.class
+        );
+        assert!(
+            (0.0..=1.0).contains(&d.confidence),
+            "confidence out of range: {}",
+            d.confidence
+        );
         assert!(d.width > 0.0 && d.height > 0.0, "degenerate box: {d:?}");
     }
 }
