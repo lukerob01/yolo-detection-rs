@@ -1,0 +1,15 @@
+[package]
+name = "yolo-detection"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ort = "2.0.0-rc.12"
+image = "0.25"
+thiserror = "2.0.18"
+
+# CUDA acceleration on Linux is registered best-effort and falls back to CPU when
+# no GPU is present. CoreML is intentionally not used: it mis-runs the YOLO26
+# end-to-end head's gather/top-k ops, so macOS runs on CPU.
+[target.'cfg(target_os = "linux")'.dependencies]
+ort = { version = "2.0.0-rc.12", features = ["cuda"] }
